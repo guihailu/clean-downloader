@@ -71,7 +71,17 @@ python app.py
 python -m unittest discover tests -v
 ```
 
-打包成双击就能用的 exe 在计划中，届时普通用户不用装 Python。
+## 双击就能用的 exe
+
+普通用户不用装 Python：到本仓库 Release 下载 `CleanDownloader.exe`，双击即开，清单和图标都打在 exe 里面。文件名用英文是怕中文名在部分旧环境乱码，桌面快捷方式可以自己改名「干净下载器」。
+
+第一次打开时 Windows 可能弹 SmartScreen「未知发布者」警告——这是因为 exe 还没买数字签名证书，不是病毒。点「更多信息 → 仍要运行」即可；不放心可以先看本仓库源码自己打包：
+
+```
+python build_exe.py
+```
+
+打包用 PyInstaller（免费开源），产物在 dist 目录，单文件。
 
 ## 模式：个人免费，服务收费
 
@@ -91,7 +101,7 @@ python -m unittest discover tests -v
 
 - 家人守护（陌生链接风险报告 + 子女远程确认）
 - 一键更新、清单自动巡检
-- 打包 exe 与自身安装包数字签名
+- 自身 exe 数字签名（目前未签名，首次运行有 SmartScreen 提示）
 - 演示视频与截图随 Release 发布
 
 ## 参与贡献

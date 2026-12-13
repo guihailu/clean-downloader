@@ -25,7 +25,10 @@ except ImportError:  # 没装界面库时给白话提示，不甩堆栈
     messagebox.showerror("还差一步", "界面组件还没装好，请告诉家人运行：pip install customtkinter")
     raise SystemExit(1)
 
-BASE = Path(__file__).resolve().parent
+import sys
+# 资源目录：打包后在 _MEIPASS；可写目录：exe 所在目录（存窗口大小和错误日志）
+BASE = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
+WRITE_BASE = Path(sys.executable).resolve().parent if getattr(sys, "frozen", False) else BASE
 DOWNLOAD_DIR = Path.home() / "Downloads" / "干净下载器"
 ICON_DIR = BASE / "assets" / "icons"
 
@@ -101,7 +104,7 @@ class CleanDownloaderApp(ctk.CTk):
     def _load_window_state(self):
         try:
             import json
-            p = BASE / "window_state.json"
+            p = WRITE_BASE / "window_state.json"
             if p.exists():
                 return json.loads(p.read_text(encoding="utf-8"))
         except Exception:
@@ -111,7 +114,7 @@ class CleanDownloaderApp(ctk.CTk):
     def _save_window_state(self):
         try:
             import json
-            (BASE / "window_state.json").write_text(json.dumps(
+            (WRITE_BASE / "window_state.json").write_text(json.dumps(
                 {"w": self.winfo_width(), "h": self.winfo_height()}),
                 encoding="utf-8")
         except Exception:
@@ -480,7 +483,7 @@ class CleanDownloaderApp(ctk.CTk):
 
     def _report_error(self, e):
         try:  # 堆栈落盘供售后排查，用户只看白话
-            with open(BASE / "error.log", "a", encoding="utf-8") as f:
+            with open(WRITE_BASE / "error.log", "a", encoding="utf-8") as f:
                 f.write(traceback.format_exc() + "\n")
         except Exception:
             pass

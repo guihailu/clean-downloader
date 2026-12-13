@@ -20,7 +20,9 @@ import urllib.error
 from pathlib import Path
 from urllib.parse import urlparse
 
-BASE_DIR = Path(__file__).resolve().parent
+import sys
+# 打包成 exe 后资源在临时解压目录 _MEIPASS，开发时在脚本目录
+BASE_DIR = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
 CATALOG_PATH = BASE_DIR / "catalog.json"
 
 
