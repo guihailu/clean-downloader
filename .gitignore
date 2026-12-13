@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+error.log
+backups/
+*.part
+window_state.json

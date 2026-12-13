@@ -1,0 +1,311 @@
+{
+  "apps": [
+    {
+      "aliases": [
+        "WeChat",
+        "微信电脑版"
+      ],
+      "allowed_hosts": [
+        "dldir1.qq.com",
+        "dldir1v6.qq.com"
+      ],
+      "description": "腾讯官方微信电脑版，聊天、视频通话、传文件。",
+      "domestic_note": "国内官方源，合规可达",
+      "download_url": "https://dldir1.qq.com/weixin/Windows/WeChatSetup.exe",
+      "expected_publishers": [
+        "Tencent"
+      ],
+      "file_types": [],
+      "id": "wechat",
+      "keywords": [
+        "聊天",
+        "视频通话",
+        "发消息"
+      ],
+      "launch_candidates": [
+        "%ProgramFiles%\\Tencent\\WeChat\\WeChat.exe",
+        "%ProgramFiles(x86)%\\Tencent\\WeChat\\WeChat.exe"
+      ],
+      "name": "微信",
+      "notes": "2026-12-13 沙盒核实：官方地址可达（HTTP 200）。签名发布者待 Windows 实测确认",
+      "pinyin": "weixin",
+      "sha256": null,
+      "sha256_policy": "官方地址固定但文件会随版本更新，以签名发布者校验为主",
+      "shortcut_name": "微信",
+      "signature_policy": "required",
+      "silent_args": [
+        "/S"
+      ],
+      "winget_id": "Tencent.WeChat"
+    },
+    {
+      "aliases": [
+        "Tencent Meeting",
+        "WeMeet",
+        "开会",
+        "视频会议"
+      ],
+      "allowed_hosts": [
+        "updatecdn.meeting.qq.com",
+        "meeting.tencent.com"
+      ],
+      "description": "腾讯官方会议软件，家人视频、开会、上网课都能用。",
+      "domestic_note": "国内官方源，合规可达",
+      "download_url": "https://updatecdn.meeting.qq.com/cos/95d008a86700804484d09909d359e00a/TencentMeeting_0300000000_3.50.0.441_x86_64.publish.exe",
+      "expected_publishers": [
+        "Tencent"
+      ],
+      "file_types": [],
+      "id": "tencentmeeting",
+      "keywords": [
+        "开会",
+        "视频会议",
+        "网课",
+        "加入会议"
+      ],
+      "launch_candidates": [
+        "%ProgramFiles%\\Tencent\\WeMeet\\*\\WeMeet.exe",
+        "%ProgramFiles(x86)%\\Tencent\\WeMeet\\*\\WeMeet.exe"
+      ],
+      "name": "腾讯会议",
+      "notes": "2026-12-13 按用户拍板加入。官方 CDN 直链与指纹取自 winget 清单 Tencent.TencentMeeting 3.50.0.441；静默参数 /SilentInstall=0（/StartProcess=0 不自动打开）。捆绑风险：腾讯官方包，未见捆绑第三方；装完查新增程序复核",
+      "pinyin": "tengxun huiyi",
+      "sha256": "9bb9a0a5e2a0241d3f9997e9298759cb04fe44aab577e51929d34f7134cf91dd",
+      "sha256_policy": "固定版本 3.50.0.441，指纹取自 winget 官方清单钉死；版本更新时巡检同步",
+      "shortcut_name": "腾讯会议",
+      "signature_policy": "required",
+      "silent_args": [
+        "/SilentInstall=0",
+        "/StartProcess=0"
+      ],
+      "winget_id": "Tencent.TencentMeeting"
+    },
+    {
+      "aliases": [
+        "微信输入法",
+        "wetype"
+      ],
+      "allowed_hosts": [
+        "download.z.weixin.qq.com",
+        "z.weixin.qq.com"
+      ],
+      "description": "微信官方输入法，简洁好用打字快，没有广告弹窗。装好后按 Ctrl+空格切换。",
+      "domestic_note": "国内官方源，合规可达",
+      "download_url": "https://download.z.weixin.qq.com/app/win/WeTypeSetup_3.0.4.16_3.exe",
+      "expected_publishers": [
+        "Tencent"
+      ],
+      "file_types": [],
+      "id": "wetype",
+      "keywords": [
+        "打字",
+        "拼音",
+        "输入",
+        "键盘"
+      ],
+      "launch_candidates": [
+        "%ProgramFiles%\\Tencent\\WeType\\WeType.exe",
+        "%ProgramFiles%\\Tencent\\WeType\\*\\WeType.exe"
+      ],
+      "name": "微信输入法",
+      "notes": "2026-12-13 按用户拍板加入。官方直链与指纹取自 winget 清单 Tencent.WeType 3.0.4.16；静默参数 /s。输入法没有桌面窗口，入口是任务栏输入法图标和 Ctrl+空格切换，卡片按钮打开的是设置/说明。捆绑风险：腾讯官方包，未见捆绑第三方",
+      "pinyin": "weixin shurufa",
+      "sha256": "870b31b382f2e933436bf1ee669a355628ae406aff581c8019e85737b9aad4d9",
+      "sha256_policy": "固定版本 3.0.4.16，指纹取自 winget 官方清单钉死；版本更新时巡检同步",
+      "shortcut_name": "微信输入法",
+      "signature_policy": "required",
+      "silent_args": [
+        "/s"
+      ],
+      "winget_id": "Tencent.WeType"
+    },
+    {
+      "aliases": [
+        "SumatraPDF",
+        "pdf",
+        "看pdf"
+      ],
+      "allowed_hosts": [
+        "www.sumatrapdfreader.org",
+        "files.sumatrapdfreader.org"
+      ],
+      "description": "打开 PDF 文件的小工具，体积小、速度快、没有广告。",
+      "download_url": "https://www.sumatrapdfreader.org/dl/rel/3.6.1/SumatraPDF-3.6.1-64-install.exe",
+      "expected_publishers": [
+        "Kowalczyk",
+        "Sumatra"
+      ],
+      "file_types": [
+        ".pdf",
+        ".epub",
+        ".mobi",
+        ".djvu",
+        ".cbz"
+      ],
+      "id": "sumatrapdf",
+      "keywords": [
+        "打开pdf",
+        "看文件",
+        "电子书",
+        "文档"
+      ],
+      "launch_candidates": [
+        "%LOCALAPPDATA%\\SumatraPDF\\SumatraPDF.exe",
+        "%ProgramFiles%\\SumatraPDF\\SumatraPDF.exe"
+      ],
+      "name": "PDF 阅读器",
+      "notes": "2026-12-13 沙盒核实：官方地址可达并跳转到 files.sumatrapdfreader.org（同属官方域名）。签名发布者待 Windows 实测确认",
+      "pinyin": "pdf yueduqi",
+      "sha256": "1eee71cccd2ea6e94d5bcea54ee2f759844da3e1a0ee2f6045035b1d17b94381",
+      "sha256_policy": "固定版本地址，指纹已于 2026-12-13 沙盒真实下载钉入；版本更新时巡检同步更新指纹",
+      "shortcut_name": "PDF 阅读器",
+      "signature_policy": "required",
+      "silent_args": [
+        "-install",
+        "-silent"
+      ],
+      "winget_id": "SumatraPDF.SumatraPDF"
+    },
+    {
+      "aliases": [
+        "7-Zip",
+        "7zip",
+        "压缩包"
+      ],
+      "allowed_hosts": [
+        "www.7-zip.org",
+        "release-assets.githubusercontent.com"
+      ],
+      "description": "打开 zip、rar、7z 压缩包的工具，免费无广告。",
+      "download_url": "https://www.7-zip.org/a/7z2409-x64.exe",
+      "expected_publishers": [
+        "Igor Pavlov"
+      ],
+      "file_types": [
+        ".zip",
+        ".rar",
+        ".7z",
+        ".tar",
+        ".gz"
+      ],
+      "id": "7zip",
+      "keywords": [
+        "解压",
+        "压缩",
+        "打开压缩包",
+        "rar",
+        "zip"
+      ],
+      "launch_candidates": [
+        "%LOCALAPPDATA%\\7-Zip\\7zFM.exe",
+        "%ProgramFiles%\\7-Zip\\7zFM.exe"
+      ],
+      "name": "解压软件",
+      "notes": "2026-12-13 沙盒核实：官方地址可达，跳转到 GitHub 发布资产域名。跳转域名较宽泛，更要靠指纹钉死；2026-12-13 演示实测发现默认装 Program Files 需管理员权限，改为装用户目录免确认",
+      "pinyin": "jieya",
+      "sha256": "bdd1a33de78618d16ee4ce148b849932c05d0015491c34887846d431d29f308e",
+      "sha256_policy": "固定版本地址，指纹已于 2026-12-13 沙盒真实下载钉入；版本更新时巡检同步更新指纹",
+      "shortcut_name": "解压软件",
+      "signature_policy": "hash_only",
+      "silent_args": [
+        "/S",
+        "/D=%LOCALAPPDATA%\\7-Zip"
+      ],
+      "winget_id": "7zip.7zip"
+    },
+    {
+      "aliases": [
+        "Firefox",
+        "火狐",
+        "浏览器"
+      ],
+      "allowed_hosts": [
+        "download.mozilla.org",
+        "download-installer.cdn.mozilla.net"
+      ],
+      "description": "Mozilla 官方浏览器，干净、没有捆绑。",
+      "domestic_note": "国际版，与北京谋智中国版分开；国内可达性待真机实测",
+      "download_url": "https://download.mozilla.org/?product=firefox-latest-ssl&os=win64&lang=zh-CN",
+      "expected_publishers": [
+        "Mozilla Corporation"
+      ],
+      "file_types": [
+        ".html",
+        ".htm"
+      ],
+      "id": "firefox",
+      "keywords": [
+        "上网",
+        "网页",
+        "浏览"
+      ],
+      "launch_candidates": [
+        "%ProgramFiles%\\Mozilla Firefox\\firefox.exe",
+        "%ProgramFiles(x86)%\\Mozilla Firefox\\firefox.exe"
+      ],
+      "name": "火狐浏览器",
+      "notes": "2026-12-13 沙盒核实：官方地址可达，跳转到 Mozilla 官方 CDN",
+      "pinyin": "huohu liulanqi",
+      "sha256": null,
+      "sha256_policy": "官方最新版地址，以签名发布者校验为主",
+      "shortcut_name": "火狐浏览器",
+      "signature_policy": "required",
+      "silent_args": [
+        "/S"
+      ],
+      "winget_id": "Mozilla.Firefox"
+    },
+    {
+      "aliases": [
+        "VLC",
+        "播放器",
+        "看视频"
+      ],
+      "allowed_hosts": [
+        "download.videolan.org",
+        "get.videolan.org"
+      ],
+      "description": "几乎什么视频、音频都能放的播放器，免费无广告。",
+      "domestic_note": "官方源会跳转到 VideoLAN 官方镜像；已钉死指纹加签名发布者双重把关，镜像文件对不上指纹照样拦",
+      "download_url": "https://download.videolan.org/pub/videolan/vlc/3.0.24/win64/vlc-3.0.24-win64.exe",
+      "expected_publishers": [
+        "VideoLAN"
+      ],
+      "file_types": [
+        ".mp4",
+        ".mkv",
+        ".avi",
+        ".mov",
+        ".mp3",
+        ".flac",
+        ".wav"
+      ],
+      "id": "vlc",
+      "keywords": [
+        "播放视频",
+        "看电影",
+        "听歌",
+        "mp4"
+      ],
+      "launch_candidates": [
+        "%ProgramFiles%\\VideoLAN\\VLC\\vlc.exe",
+        "%ProgramFiles(x86)%\\VideoLAN\\VLC\\vlc.exe"
+      ],
+      "name": "视频播放器",
+      "notes": "官方下载会随机跳转到全球镜像站（真机实测 vlcmirror.26.style 等），镜像只当运输：必须指纹与官方一致、签名是 VideoLAN、杀毒通过才安装，任一不对就拦。国内可达。",
+      "pinyin": "shipin bofangqi",
+      "sha256": "d711e1e1fe52052748c39080c7dce63f6b7e4c315efedf1774a3f1957b782ff3",
+      "sha256_policy": "固定版本 3.0.24，指纹取自 winget 官方清单（VideoLAN.VLC 3.0.24）钉死；镜像下载也必须指纹一致才装",
+      "shortcut_name": "视频播放器",
+      "signature_policy": "required",
+      "silent_args": [
+        "/S"
+      ],
+      "winget_id": "VideoLAN.VLC",
+      "allow_mirror_transport": true
+    }
+  ],
+  "policy": "精选清单，宁少勿多。一个问题只给一个答案。不做排行榜，不做付费排名，不收录带捆绑的下载站链接。选品结合国内环境：国内合规、国内能正常下载、官方源可达（Telegram、Steam 国际版、Chrome 等已按此下架）。每条只写官方下载地址、官方域名白名单、预期签名发布者；官方镜像仅在指纹钉死时放行。",
+  "updated": "2026-12-13",
+  "version": "0.2.0"
+}
