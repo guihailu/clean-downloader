@@ -67,6 +67,80 @@ def search_apps(apps, query):
     return [a for _, a in scored]
 
 
+# ---------- 搜索无结果：不死胡同，说明原因 + 替代 + 反馈 ----------
+# 已知未收录软件的具体原因（白话）和清单内替代 id
+NOT_INCLUDED = {
+    "爱奇艺": ("爱奇艺还没完成验真上架，安装包和广告捆绑风险还在核查中，"
+              "核查通过才会收录。", "vlc"),
+    "iqiyi": ("爱奇艺还没完成验真上架，安装包和广告捆绑风险还在核查中，"
+              "核查通过才会收录。", "vlc"),
+    "优酷": ("优酷还没完成验真上架，核查通过才会收录。", "vlc"),
+    "哔哩哔哩": ("哔哩哔哩还没完成验真上架，核查通过才会收录。", "vlc"),
+    "b站": ("哔哩哔哩还没完成验真上架，核查通过才会收录。", "vlc"),
+    "steam": ("Steam 国际版不是国内的蒸汽平台，账号不互通，容易误导，"
+              "所以没收录。", None),
+    "chrome": ("Chrome 在国内下载经常被干扰，容易下到假的，"
+               "所以没收录。", "firefox"),
+    "谷歌浏览器": ("Chrome 在国内下载经常被干扰，容易下到假的，"
+                  "所以没收录。", "firefox"),
+    "telegram": ("Telegram 在国内不能正常使用，所以没收录。", "wechat"),
+    "qq": ("QQ 还没完成验真上架，核查通过才会收录。", "wechat"),
+    "钉钉": ("钉钉还没完成验真上架，核查通过才会收录。", "tencentmeeting"),
+    "wps": ("WPS 广告和捆绑风险高，还没找到干净的安装方式，"
+            "所以暂时没收录。", "sumatrapdf"),
+    "百度网盘": ("百度网盘广告和捆绑风险高，还没找到干净的安装方式，"
+                "所以暂时没收录。", None),
+    "搜狗输入法": ("搜狗输入法广告弹窗多，所以没收录。", "wetype"),
+}
+# 按用途关键词给替代
+_ALTERNATIVE_BY_KEYWORD = [
+    (("视频", "电影", "电视剧", "追剧", "播放"), "vlc"),
+    (("浏览器", "上网"), "firefox"),
+    (("聊天", "发消息"), "wechat"),
+    (("输入法", "打字"), "wetype"),
+    (("会议", "网课"), "tencentmeeting"),
+    (("解压", "压缩"), "7zip"),
+    (("pdf", "文档"), "sumatrapdf"),
+]
+
+
+def explain_missing(apps, query):
+    """搜索无结果时返回 (原因白话, 替代软件或 None)。"""
+    q = _norm(query)
+    by_id = {a["id"]: a for a in apps}
+    for name, (reason, alt_id) in NOT_INCLUDED.items():
+        if _norm(name) in q or q in _norm(name):
+            return reason, by_id.get(alt_id) if alt_id else None
+    for keywords, alt_id in _ALTERNATIVE_BY_KEYWORD:
+        if any(k in q for k in keywords):
+            return ("这个软件还没完成验真上架。我们只收录核实过官方来源、"
+                    "签名和捆绑风险的软件，核查通过才会上架。"), by_id.get(alt_id)
+    return ("这个软件还没完成验真上架。我们只收录核实过官方来源、"
+            "签名和捆绑风险的软件，核查通过才会上架。"), None
+
+
+def record_request(name, base_dir):
+    """本地记录「我想装这个」反馈，返回该软件累计被请求的次数。"""
+    import datetime
+    name = (name or "").strip()
+    if not name:
+        return 0
+    path = Path(base_dir) / "requests.json"
+    data = {}
+    try:
+        if path.exists():
+            data = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        data = {}
+    entry = data.get(name, {"count": 0})
+    entry["count"] = int(entry.get("count", 0)) + 1
+    entry["last"] = datetime.datetime.now().isoformat(timespec="seconds")
+    data[name] = entry
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2),
+                    encoding="utf-8")
+    return entry["count"]
+
+
 # ---------- 文件医生：按扩展名推荐唯一软件 ----------
 def recommend_for_file(apps, filepath):
     """拖入打不开的文件，只推荐一个软件；没有把握就返回 None，不乱推荐。"""

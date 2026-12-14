@@ -53,10 +53,18 @@ class CleanDownloaderApp(ctk.CTk):
     def __init__(self):
         super().__init__()
         ctk.set_appearance_mode("light")
-        # 不再人为缩小界面（0.88 缩放会让窗口显得小，用户已反馈）；
-        # 用系统 DPI 感知 + 默认大窗口 + 记住上次大小解决高分屏问题
-        ctk.set_widget_scaling(1.0)
-        ctk.set_window_scaling(1.0)
+        # CustomTkinter 会按系统 DPI 自动放大（250% 时放大 2.5 倍），
+        # 布局按逻辑尺寸设计，必须抵消自动放大，否则右半边裁出窗口、
+        # 强力卸载入口点不到（2026-12-13 exe 真机实测发现）。
+        _dpi_scale = 1.0
+        try:
+            import ctypes
+            _dpi_scale = max(1.0, ctypes.windll.user32.GetDpiForSystem() / 96.0)
+        except Exception:
+            pass
+        # 不抵消：让 CustomTkinter 按 DPI 放大控件和窗口，布局用逻辑尺寸。
+        # 抵消后 exe（DPI 感知）内容只占窗口左上角一小块，真机实测不行。
+        pass
         self.apps = core.load_catalog()
         self.busy = False
         self.installed = {}
@@ -114,8 +122,16 @@ class CleanDownloaderApp(ctk.CTk):
     def _save_window_state(self):
         try:
             import json
+            # winfo 是物理像素，存逻辑尺寸，下次按逻辑尺寸恢复
+            scale = 1.0
+            try:
+                import ctypes
+                scale = max(1.0, ctypes.windll.user32.GetDpiForSystem() / 96.0)
+            except Exception:
+                pass
             (WRITE_BASE / "window_state.json").write_text(json.dumps(
-                {"w": self.winfo_width(), "h": self.winfo_height()}),
+                {"w": int(self.winfo_width() / scale),
+                 "h": int(self.winfo_height() / scale)}),
                 encoding="utf-8")
         except Exception:
             pass
@@ -217,16 +233,49 @@ class CleanDownloaderApp(ctk.CTk):
         for w in self.scroll.winfo_children():
             w.destroy()
         self.buttons = {}
-        results = core.search_apps(self.apps, self.search_var.get())
+        query = self.search_var.get().strip()
+        results = core.search_apps(self.apps, query)
         if not results:
+            reason, alternative = core.explain_missing(self.apps, query)
+            box = ctk.CTkFrame(self.scroll, fg_color=CARD, corner_radius=18,
+                               border_color=LINE, border_width=1)
+            box.grid(row=0, column=0, columnspan=2, sticky="ew",
+                     padx=8, pady=8)
             ctk.CTkLabel(
-                self.scroll,
-                text="清单里没有这个软件。\n我们只收录核实过的官方软件，宁缺毋滥。",
-                font=font(16), text_color=SUB).grid(
-                    row=0, column=0, columnspan=2, pady=36)
+                box, text="「%s」暂时还不能在这里装" % query,
+                font=font(18, True), text_color=INK, anchor="w").pack(
+                    fill="x", padx=20, pady=(16, 4))
+            ctk.CTkLabel(
+                box, text=reason, font=font(14), text_color=SUB,
+                anchor="w", wraplength=820, justify="left").pack(
+                    fill="x", padx=20, pady=(0, 6))
+            if alternative:
+                ctk.CTkLabel(
+                    box,
+                    text="先用清单里的「%s」代替，已经验真干净："
+                         % alternative["name"],
+                    font=font(14, True), text_color=GREEN_DARK,
+                    anchor="w").pack(fill="x", padx=20, pady=(4, 12))
+            ctk.CTkButton(
+                box, text="我想装这个，记下来优先核查", height=46,
+                corner_radius=23, font=font(15, True), fg_color=GREEN,
+                text_color="white", hover_color=GREEN_DARK,
+                command=lambda q=query: self._request_app(q)).pack(
+                    fill="x", padx=20, pady=(4, 18))
+            if alternative:
+                self._card(alternative, 1, 0)
             return
         for i, app in enumerate(results):
             self._card(app, i // 2, i % 2)
+
+    def _request_app(self, query):
+        try:
+            count = core.record_request(query, WRITE_BASE)
+            self.set_status(
+                "记下了：「%s」已经是第 %d 次被请求。请求的人多了，"
+                "我们会优先验真，核查通过就上架。" % (query, count))
+        except Exception:
+            self.set_status("记录没存上，请再点一次。")
 
     def _card(self, app, row, col):
         card = ctk.CTkFrame(self.scroll, fg_color=CARD, corner_radius=18,

@@ -14,7 +14,7 @@ BY_ID = {a["id"]: a for a in APPS}
 
 class TestCatalog(unittest.TestCase):
     def test_catalog_size_and_fields(self):
-        self.assertEqual(len(APPS), 7)
+        self.assertEqual(len(APPS), 8)
         for gone in ["telegram", "steam", "chrome", "notepadpp", "obs"]:
             self.assertNotIn(gone, BY_ID)  # 国内环境审计下架
         for kept in ["wechat", "tencentmeeting", "wetype", "vlc"]:
@@ -52,6 +52,28 @@ class TestSearch(unittest.TestCase):
 
     def test_unknown_returns_empty(self):
         self.assertEqual(core.search_apps(APPS, "不存在的软件xyz"), [])
+
+    def test_tencent_video(self):
+        self.assertEqual(core.search_apps(APPS, "腾讯视频")[0]["id"],
+                         "tencentvideo")
+        self.assertEqual(core.search_apps(APPS, "追剧")[0]["id"],
+                         "tencentvideo")
+
+    def test_explain_missing_not_dead_end(self):
+        reason, alt = core.explain_missing(APPS, "爱奇艺")
+        self.assertIn("验真", reason)
+        self.assertEqual(alt["id"], "vlc")
+        reason, alt = core.explain_missing(APPS, "steam")
+        self.assertIn("蒸汽平台", reason)
+        self.assertIsNone(alt)
+        reason, alt = core.explain_missing(APPS, "某个没听过的软件")
+        self.assertIn("验真", reason)
+
+    def test_record_request(self):
+        with tempfile.TemporaryDirectory() as td:
+            self.assertEqual(core.record_request("爱奇艺", td), 1)
+            self.assertEqual(core.record_request("爱奇艺", td), 2)
+            self.assertEqual(core.record_request("", td), 0)
 
 
 class TestRecommend(unittest.TestCase):

@@ -303,9 +303,50 @@
       ],
       "winget_id": "VideoLAN.VLC",
       "allow_mirror_transport": true
+    },
+    {
+      "aliases": [
+        "Tencent Video",
+        "QQLive",
+        "腾讯视频电脑版"
+      ],
+      "allowed_hosts": [
+        "dldir1v6.qq.com",
+        "dldir1.qq.com"
+      ],
+      "description": "腾讯官方视频客户端，看电视剧、电影、综艺。免费，含广告和会员内容。",
+      "domestic_note": "国内官方源，合规可达",
+      "download_url": "https://dldir1v6.qq.com/qqtv/TencentVideo11.194.3297.0.exe?support_redirect=1",
+      "expected_publishers": [
+        "Tencent"
+      ],
+      "file_types": [],
+      "id": "tencentvideo",
+      "keywords": [
+        "看电视剧",
+        "追剧",
+        "看电影",
+        "综艺"
+      ],
+      "launch_candidates": [
+        "%ProgramFiles(x86)%\\Tencent\\QQLive\\QQLive.exe",
+        "%ProgramFiles%\\Tencent\\QQLive\\QQLive.exe"
+      ],
+      "name": "腾讯视频",
+      "notes": "2026-12-14 用户搜不到后审计上架：winget 清单 Tencent.TencentVideo 11.194.3297.0 官方直链，真机下载 103873056 字节，指纹与 winget 一致，签名 Tencent Technology (Shenzhen) 有效，Defender 无毒，安装包内未发现捆绑第三方软件关键词。静默参数 /S /RQ=0。腾讯软件中心标注有广告（软件内广告和会员，非安装捆绑），描述已明示。未真装，装完查新增程序复核。",
+      "pinyin": "tengxun shipin",
+      "sha256": "e96d1973c9724a41d4f06420c34c0b6cd8abbcfb8470cbb06ee4138a912bf886",
+      "sha256_policy": "固定版本 11.194.3297.0，指纹取自 winget 官方清单钉死；版本更新时巡检同步",
+      "shortcut_name": "腾讯视频",
+      "signature_policy": "required",
+      "silent_args": [
+        "/S",
+        "/RQ=0"
+      ],
+      "winget_id": "Tencent.TencentVideo"
     }
   ],
   "policy": "精选清单，宁少勿多。一个问题只给一个答案。不做排行榜，不做付费排名，不收录带捆绑的下载站链接。选品结合国内环境：国内合规、国内能正常下载、官方源可达（Telegram、Steam 国际版、Chrome 等已按此下架）。每条只写官方下载地址、官方域名白名单、预期签名发布者；官方镜像仅在指纹钉死时放行。",
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "version": "0.2.0"
 }
